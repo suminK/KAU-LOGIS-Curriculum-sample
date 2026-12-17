@@ -4,7 +4,7 @@
 
   var DATA = window.CURRICULUM;
   var COURSES = DATA.courses;
-  var BY_ID = {};
+  var BY_ID = Object.create(null);
   COURSES.forEach(function (c) { BY_ID[c.id] = c; });
 
   var TYPE = {
@@ -306,7 +306,10 @@
   }
 
   /* ---------- routing: #scm opens that course ---------- */
-  function currentId() { return decodeURIComponent(location.hash.slice(1)); }
+  function currentId() {
+    try { return decodeURIComponent(location.hash.slice(1)); }
+    catch (err) { return ""; }
+  }
   /* ---------- motion: tiles slide to their new place, fade in and out ---------- */
   function near(r) { return r.bottom > -200 && r.top < window.innerHeight + 200; }
   function snapshot() {
